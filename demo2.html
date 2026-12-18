@@ -1,0 +1,478 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+        margin: 0;
+        padding: 0;
+        background-color: #f4f4f9;
+        color: #333;
+        }
+
+        .icon {
+            margin-right: 10px;
+        }
+
+        .center {
+            margin: auto;
+            width: 60%;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: #f9f9f9;
+        }
+
+        .registerbtn {
+            width: 100%;
+        }
+
+      
+      input[type=text],select{
+          width:100%;
+          padding:12px 20px;
+          margin:8px 0;
+          display:inline-block;
+          border:1px solid #ccc;
+          border-radius:5px;
+          box-sizing:border-box;
+      }
+      .registerbtn{
+          background-color: #4caf50;
+          height:60px;
+          width:200px;
+          color:white;
+          padding:16px 20px;
+          border-radius:15px;
+          margin:8px 0;
+          border:none;
+          cursor:pointer;
+          opacity:0.9;
+      }
+      .registerbtn:hover{
+          opacity:1;
+      }
+      
+      input[type=submit]:hover{
+          background-color:#45a049;
+      
+      }
+      
+      .center{
+          margin:auto;
+          width:60%;
+          border:3px solid #4d00dbc5;
+          padding:10px;
+      }
+      .buttonflex{ display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      }
+      
+
+/* Form Section */
+.center {
+    margin: auto;
+    width: 60%;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #f9f9f9;
+}
+
+/* Button Customization */
+.registerbtn {
+    width: 100%;
+    height: 50px;
+    border-radius: 5px;
+}
+
+.registerbtn:hover {
+    opacity: 0.9;
+    background-color: #45a049;
+}
+<!--Symptoms-->
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    color: #d9534f;
+    font-size: 2.5em;
+}
+
+section h2 {
+    color: black;
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 5px;
+}
+
+ul {
+    list-style-type: disc;
+    padding-left: 20px;
+}
+
+ul ul {
+    list-style-type: circle;
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+p {
+    margin-bottom: 10px;
+}
+
+strong {
+    color: black;
+}
+<!--Symptoms-->
+
+
+.prevention-container {
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 20px;
+        background: #fff;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+    }
+    
+.h1{
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    
+    .h1 {
+        color: #d9534f;
+        font-size: 2em;
+        margin: 0;
+    }
+    
+    .section1 {
+        margin-bottom: 20px;
+    }
+    
+    .sectionh2 {
+        color: black;
+        font-size: 1.5em;
+        margin-bottom: 10px;
+    }
+    
+    .ul {
+        color:black;
+        margin: 0;
+        padding: 0;
+        list-style-type: disc;
+        padding-left: 20px;
+    }
+    
+    .l1 {
+        margin-bottom: 10px;
+        color:black;
+    }
+    
+    .p1 {
+        margin-bottom: 10px;
+    }
+    
+    .strong1 {
+        color: black;
+    }
+
+<!--prevention-->
+
+
+table {
+    font-family: arial, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+  }
+  
+  td, th {
+    border: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+  }
+  
+  tr:nth-child(even) {
+    background-color: #dddddd;
+  }
+<!--Doctors-->
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="#">Heart Disease Prediction</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item active">
+                    <a class="nav-link" href="#">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#"> SymptomsPrecautions</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Precautions</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Recommended Doctors</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+        <!-- Form Section -->
+        <div class="center">
+            <h2 class="text-center">Heart Disease Prediction</h2>
+            <form action="/predict" method="POST">
+                <div class="form-group">
+                    <input type="text" class="form-control" name="chest pain type(4 values)" placeholder="Chest Pain Type (0-3)" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" class="form-control" name="resting blood pressure" placeholder="Resting Blood Pressure" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" class="form-control" name="serum cholestoral in mg/dl" placeholder="Serum Cholestoral (mg/dL)" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" class="form-control" name="fasting blood sugar > 120 mg/dl" placeholder="Fasting Blood Sugar (>120 mg/dL)" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" class="form-control" name="resting electrocardiographic results (values 0,1,2)" placeholder="Resting ECG Results (0-2)" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" class="form-control" name="maximum heart rate achieved" placeholder="Maximum Heart Rate Achieved" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" class="form-control" name="exercise induced angina" placeholder="Exercise Induced Angina" required>
+                </div>
+                <button type="submit" class="btn btn-success registerbtn">Predict</button>
+            </form>
+        </div>
+    </div>
+
+<!--Symptoms-->
+    <div class="container">
+        <header>
+            <h1>Symptoms of Heart Disease</h1>
+        </header>
+        <main>
+            <section>
+                <h2>1. Coronary Artery Disease (CAD)</h2>
+                <ul>
+                    <li><strong>Chest Pain (Angina):</strong> Pressure, tightness, or discomfort in the chest, radiating to the arms, neck, jaw, or back.</li>
+                    <li><strong>Shortness of Breath:</strong> Difficulty breathing, especially during physical activity.</li>
+                    <li><strong>Fatigue:</strong> Unusual tiredness even with minimal exertion.</li>
+                    <li><strong>Heart Attack Symptoms:</strong>
+                        <ul>
+                            <li>Severe chest pain or discomfort.</li>
+                            <li>Cold sweats.</li>
+                            <li>Nausea or vomiting.</li>
+                            <li>Lightheadedness or dizziness.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </section>
+            <section>
+                <h2>2. Heart Arrhythmias (Abnormal Heart Rhythms)</h2>
+                <ul>
+                    <li><strong>Palpitations:</strong> Feeling of skipped heartbeats, rapid heartbeat, or fluttering.</li>
+                    <li><strong>Dizziness or Fainting (Syncope):</strong> Episodes of feeling lightheaded or losing consciousness.</li>
+                    <li><strong>Shortness of Breath:</strong> Particularly during exertion.</li>
+                    <li><strong>Chest Pain:</strong> May occur with certain arrhythmias.</li>
+                </ul>
+            </section>
+            <section>
+                <h2>3. Heart Valve Disease</h2>
+                <ul>
+                    <li><strong>Chest Pain or Pressure:</strong> Worsened with activity.</li>
+                    <li><strong>Shortness of Breath:</strong> Especially when lying flat or during exertion.</li>
+                    <li><strong>Swelling (Edema):</strong> In the legs, ankles, feet, or abdomen.</li>
+                    <li><strong>Fatigue:</strong> Particularly after exertion.</li>
+                    <li><strong>Heart Murmur:</strong> A swishing sound heard with a stethoscope.</li>
+                </ul>
+            </section>
+            <section>
+                <h2>4. Heart Failure</h2>
+                <ul>
+                    <li><strong>Shortness of Breath:</strong> Worsens when lying flat or during exertion.</li>
+                    <li><strong>Swelling (Edema):</strong> In the legs, ankles, and feet.</li>
+                    <li><strong>Fatigue and Weakness:</strong> Persistent tiredness.</li>
+                    <li><strong>Rapid or Irregular Heartbeat:</strong> Heart racing or feeling out of rhythm.</li>
+                    <li><strong>Persistent Cough or Wheezing:</strong> Sometimes with pink-tinged mucus.</li>
+                </ul>
+            </section>
+            <section>
+                <h2>5. Congenital Heart Disease</h2>
+                <p><strong>In Infants and Children:</strong> Cyanosis, rapid breathing, poor growth, or feeding difficulty.</p>
+                <p><strong>In Adults:</strong> Shortness of breath, fatigue, or swelling in the legs or abdomen.</p>
+            </section>
+            <section>
+                <h2>6. Cardiomyopathy</h2>
+                <ul>
+                    <li><strong>Shortness of Breath:</strong> Especially during exertion or lying down.</li>
+                    <li><strong>Swelling (Edema):</strong> In the legs, ankles, and feet.</li>
+                    <li><strong>Fatigue:</strong> Persistent tiredness.</li>
+                    <li><strong>Irregular Heartbeat:</strong> Palpitations or fluttering sensations.</li>
+                    <li><strong>Dizziness or Fainting:</strong> Episodes of lightheadedness or loss of consciousness.</li>
+                </ul>
+            </section>
+            <section>
+                <h2>7. Pericarditis</h2>
+                <ul>
+                    <li><strong>Sharp Chest Pain:</strong> Worsens with deep breathing or lying down; relieved by sitting up.</li>
+                    <li><strong>Shortness of Breath:</strong> May accompany chest discomfort.</li>
+                    <li><strong>Low-Grade Fever:</strong> Common with inflammation.</li>
+                    <li><strong>Heart Palpitations:</strong> Irregular or rapid heartbeats.</li>
+                </ul>
+            </section>
+            <section>
+                <h2>When to Seek Immediate Medical Attention</h2>
+                <p>Call emergency services if you experience severe chest pain, difficulty breathing, sudden weakness, numbness, fainting, or unexplained symptoms.</p>
+            </section>
+        </main>
+    </div>  
+
+<!--prevention-->
+<div class="prevention-container">
+    <h1 class="h1">Follow the below tips to prevent Heart Disease before it's too late!</h1>
+                    <section class="section1">
+                    <h2 class="sectionh2">1. Maintain a Healthy Diet</h2>
+                    <ul class="ul">
+                        <li class="l1"><strong class="strong1">Focus on heart-healthy foods:</strong> Include fruits, vegetables, whole grains, lean proteins, nuts, and seeds.</li>
+                        <li class="l1"><strong class="strong1">Limit unhealthy fats:</strong> Reduce intake of saturated and trans fats.</li>
+                        <li class="l1"><strong class="strong1">Control sodium:</strong> Opt for fresh or minimally processed foods.</li>
+                        <li class="l1"><strong class="strong1">Limit added sugars:</strong> Avoid sugary drinks and sweets.</li>
+                    </ul>
+                </section>
+                <section class="section1">
+                    <h2 class="sectionh2">2. Stay Physically Active</h2>
+                    <ul class="ul">
+                        <li class="l1">Aim for at least <strong>150 minutes of moderate exercise</strong> or <strong>75 minutes of vigorous exercise</strong> per week.</li>
+                        <li class="l1">Incorporate strength training twice a week.</li>
+                        <li class="l1">Find activities you enjoy to make exercise a habit.</li>
+                    </ul>
+                </section>
+                <section class="section1">
+                    <h2 class="sectionh2">3. Maintain a Healthy Weight</h2>
+                    <p class="p1">Monitor your body weight and aim for a healthy BMI by combining a balanced diet with regular exercise.</p>
+                </section>
+                <section class="section1">
+                    <h2 class="sectionh2">4. Avoid Smoking and Tobacco Use</h2>
+                    <p class="p1">Quit smoking and avoid secondhand smoke. Seek support if needed.</p>
+                </section>
+                <section class="section1">
+                    <h2 class="sectionh2">5. Limit Alcohol Consumption</h2>
+                    <p class="p1">Drink in moderation: up to one drink per day for women and two for men.</p>
+                </section>
+                <section class="section1">
+                    <h2 class="sectionh2">6. Manage Stress</h2>
+                    <p class="p1">Practice techniques like meditation, yoga, or mindfulness to reduce stress.</p>
+                </section>
+                <section class="section1">
+                    <h2 class="sectionh2">7. Monitor and Manage Key Health Metrics</h2>
+                    <ul class="ul">
+                        <li class="l1"><strong>Blood pressure:</strong> Aim for a healthy range.</li>
+                        <li class="l1"><strong>Cholesterol levels:</strong> Keep LDL low and HDL high.</li>
+                        <li class="l1"><strong>Blood sugar levels:</strong> Maintain good glycemic control.</li>
+                    </ul>
+                </section>
+                <section class="section1">
+                    <h2 class="sectionh2">8. Regular Health Screenings</h2>
+                    <p class="p1">Visit your doctor regularly to monitor heart health and address risk factors early.</p>
+                </section>
+                <section class="section1">
+                    <h2 class="sectionh2">9. Get Enough Sleep</h2>
+                    <p class="p1">Aim for 7–9 hours of quality sleep per night.</p>
+                </section>
+                <section class="section1">
+                    <h2 class="sectionh2">10. Stay Hydrated</h2>
+                    <p class="p1">Drink plenty of water to maintain good circulation and overall health.</p>
+                </section>
+    </div>
+<!--prevention-->
+
+<!--Doctors-->
+
+<h2>Here is the list of best Doctors and Hospitals for Heart Disease in HDPS. Please use the information to get in touch.</h2>
+
+<table>
+  <tr>
+    <th>S.No</th>
+    <th>Doctor Name</th>
+    <th>Hospital Name</th>
+    <th>Email</th>
+    <th>Location</th>
+    <th>Phone</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>Dr. Sheelendra Shakya</td>
+    <td>Clinic One</td>
+    <td>clinicone@gmail.com</td>
+    <td>Kathmandu</td>
+    <td>9863393960</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>Dr. Kamal Lamsal</td>
+    <td>Shahid Gangalal Hospital</td>
+    <td>shahidgangalal@gmail.com</td>
+    <td>Kathmandu</td>
+    <td>14371322</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>Dr. Sameer Kafle</td>
+    <td>Pokhara Heart Clinic Pvt.</td>
+    <td>pkrclinic@gmail.com</td>
+    <td>Pokhara</td>
+    <td>98621626237</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>Dr. Pravash Ghimire</td>
+    <td>B.H.C Hospital</td>
+    <td>bhchospital@gmail.com</td>
+    <td>Birgunj</td>
+    <td>98123432</td>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td>Dr. Hari Shakya</td>
+    <td>Om Asha Hospital</td>
+    <td>omashahospital@gmail.com</td>
+    <td>Dhangadhi</td>
+    <td>982552424</td>
+  </tr>
+  <tr>
+  </tr>
+
+</table>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.min.js"></script>
+</body>
+</html>
